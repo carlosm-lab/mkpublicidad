@@ -1,0 +1,401 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===================================================================
+   MK Publicidad y Eventos Sociales — Design Tokens (Nocturnal Gold)
+   Extracted from prototypes/code.html & prototypes/mobile.html
+   Protocol: AGENTS.md §10 step 1
+   =================================================================== */
+
+@theme {
+  /* --- Font System --- */
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+
+  /* --- Custom Spacing (from design system) --- */
+  --spacing-xs: 4px;
+  --spacing-sm: 12px;
+  --spacing-base: 8px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+  --spacing-gutter: 20px;
+  --spacing-container-max: 1200px;
+
+  /* --- Custom Font Sizes (Tailwind v4 theme format) --- */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 1.2;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 1.3;
+  --text-headline-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 1;
+  --text-label-md--letter-spacing: 0.05em;
+  --text-label-md--font-weight: 600;
+
+  /* --- Shadcn compat tokens --- */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* --- MK Design System Colors (HSL) --- */
+  --color-mk-primary: hsl(45 87% 63%);
+  --color-mk-on-primary: hsl(45 100% 12%);
+  --color-mk-primary-container: hsl(45 65% 52%);
+  --color-mk-on-primary-container: hsl(45 100% 17%);
+  --color-mk-primary-fixed: hsl(43 100% 77%);
+  --color-mk-primary-fixed-dim: hsl(45 80% 60%);
+  --color-mk-inverse-primary: hsl(45 100% 23%);
+
+  --color-mk-secondary: hsl(340 100% 85%);
+  --color-mk-on-secondary: hsl(328 100% 20%);
+  --color-mk-secondary-container: hsl(334 100% 64%);
+  --color-mk-on-secondary-container: hsl(328 100% 17%);
+  --color-mk-secondary-fixed: hsl(340 100% 93%);
+  --color-mk-secondary-fixed-dim: hsl(340 100% 85%);
+
+  --color-mk-tertiary: hsl(204 100% 79%);
+  --color-mk-on-tertiary: hsl(197 100% 14%);
+  --color-mk-tertiary-container: hsl(199 100% 55%);
+  --color-mk-on-tertiary-container: hsl(197 100% 20%);
+  --color-mk-tertiary-fixed: hsl(204 100% 88%);
+  --color-mk-tertiary-fixed-dim: hsl(204 100% 74%);
+
+  --color-mk-background: hsl(0 0% 7%);
+  --color-mk-on-background: hsl(0 0% 89%);
+  --color-mk-surface: hsl(0 0% 7%);
+  --color-mk-on-surface: hsl(0 0% 89%);
+  --color-mk-on-surface-variant: hsl(39 32% 75%);
+  --color-mk-surface-dim: hsl(0 0% 7%);
+  --color-mk-surface-bright: hsl(0 0% 22%);
+  --color-mk-surface-variant: hsl(0 0% 21%);
+  --color-mk-surface-container-lowest: hsl(0 0% 5%);
+  --color-mk-surface-container-low: hsl(0 0% 11%);
+  --color-mk-surface-container: hsl(0 0% 12%);
+  --color-mk-surface-container-high: hsl(0 0% 16%);
+  --color-mk-surface-container-highest: hsl(0 0% 21%);
+  --color-mk-surface-tint: hsl(45 80% 60%);
+
+  --color-mk-outline: hsl(39 15% 54%);
+  --color-mk-outline-variant: hsl(39 20% 25%);
+  --color-mk-inverse-surface: hsl(0 0% 89%);
+  --color-mk-inverse-on-surface: hsl(0 0% 19%);
+
+  --color-mk-error: hsl(6 100% 83%);
+  --color-mk-on-error: hsl(357 100% 21%);
+  --color-mk-error-container: hsl(356 100% 29%);
+  --color-mk-on-error-container: hsl(4 100% 93%);
+
+  /* --- Radii --- */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ===================================================================
+   MK Custom Utility Classes (from prototypes)
+   =================================================================== */
+
+@layer utilities {
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Neon glow box-shadows */
+  .neon-glow-pink {
+    box-shadow: 0 0 20px rgba(255, 71, 156, 0.3);
+  }
+
+  .neon-glow-blue {
+    box-shadow: 0 0 20px rgba(23, 192, 255, 0.3);
+  }
+
+  .neon-glow-gold {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+
+  /* Desktop neon glow box-shadows (from code.html) */
+  .neon-glow-desktop-pink {
+    box-shadow: 0 4px 30px rgba(255, 71, 156, 0.3);
+  }
+
+  .neon-glow-desktop-blue {
+    box-shadow: 0 4px 30px rgba(23, 192, 255, 0.3);
+  }
+
+  .neon-glow-desktop-gold {
+    box-shadow: 0 4px 30px rgba(242, 202, 80, 0.3);
+  }
+
+  /* Neon border effects */
+  .neon-border-pink {
+    border-color: rgba(255, 71, 156, 0.8);
+    box-shadow:
+      inset 0 0 10px rgba(255, 71, 156, 0.2),
+      0 0 10px rgba(255, 71, 156, 0.2);
+  }
+
+  .neon-border-blue {
+    border-color: rgba(23, 192, 255, 0.8);
+    box-shadow:
+      inset 0 0 10px rgba(23, 192, 255, 0.2),
+      0 0 10px rgba(23, 192, 255, 0.2);
+  }
+
+  /* Custom WhatsApp Glowing Button Shadows */
+  .neon-glow-whatsapp {
+    box-shadow: 0 0 20px rgba(242, 202, 80, 0.6);
+  }
+
+  .neon-glow-whatsapp-hover:hover {
+    box-shadow: 0 0 30px rgba(242, 202, 80, 0.8);
+  }
+
+  .neon-glow-cta-hover:hover {
+    box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+  }
+
+  /* Custom Social Pill Shadows */
+  .shadow-social-pink {
+    box-shadow: 0 0 15px rgba(255, 176, 202, 0.3);
+  }
+
+  .shadow-social-blue {
+    box-shadow: 0 0 15px rgba(146, 215, 255, 0.3);
+  }
+
+  .shadow-social-gold {
+    box-shadow: 0 0 15px rgba(242, 202, 80, 0.3);
+  }
+
+  /* Custom Badge Shadows */
+  .shadow-badge-pink {
+    box-shadow: 0 0 10px rgba(255, 176, 202, 0.5);
+  }
+
+  .shadow-badge-blue {
+    box-shadow: 0 0 10px rgba(146, 215, 255, 0.5);
+  }
+
+  .shadow-badge-gold {
+    box-shadow: 0 0 10px rgba(242, 202, 80, 0.5);
+  }
+
+  /* Value Chip Shadows and Hovers */
+  .shadow-chip-pink {
+    box-shadow: 0 0 15px rgba(255, 71, 156, 0.15);
+  }
+
+  .shadow-chip-pink-hover:hover {
+    box-shadow: 0 0 20px rgba(255, 71, 156, 0.3);
+  }
+
+  .shadow-chip-blue {
+    box-shadow: 0 0 15px rgba(23, 192, 255, 0.15);
+  }
+
+  .shadow-chip-blue-hover:hover {
+    box-shadow: 0 0 20px rgba(23, 192, 255, 0.3);
+  }
+
+  .shadow-chip-gold {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+  }
+
+  .shadow-chip-gold-hover:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  /* Footer Social Icon Shadows on Hover */
+  .hover-shadow-social-gold:hover {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+
+  .hover-shadow-social-pink:hover {
+    box-shadow: 0 0 15px rgba(255, 71, 156, 0.4);
+  }
+
+  .hover-shadow-social-blue:hover {
+    box-shadow: 0 0 15px rgba(23, 192, 255, 0.4);
+  }
+
+  /* Title Drop Shadow Filter */
+  .drop-shadow-title {
+    filter: drop-shadow(0 0 15px rgba(242, 202, 80, 0.5));
+  }
+
+  /* Gold text gradient */
+  .text-gradient-gold {
+    background: linear-gradient(to right, #f2ca50, #d4af37, #e9c349);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hero overlay gradient */
+  .hero-gradient {
+    background: linear-gradient(
+      to top,
+      hsl(0 0% 7%) 0%,
+      hsl(0 0% 7% / 0.6) 40%,
+      transparent 100%
+    );
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Native CSS media query rules for absolute layout isolation */
+.mobile-only-flow {
+  display: block;
+}
+.desktop-only-flow {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-only-flow {
+    display: none !important;
+  }
+  .desktop-only-flow {
+    display: block !important;
+  }
+}
